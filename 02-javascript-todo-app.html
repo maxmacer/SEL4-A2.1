@@ -69,6 +69,8 @@
       newTodo(element.title);
     });
 
+    registerEventListeners();
+
     function registerEventListeners() {
         var closeButtons = document.getElementsByClassName("delete");
         for (var i = 0; i < closeButtons.length; i++) {
@@ -98,6 +100,7 @@
         );
         listItem.appendChild(deleteLink);
         myList.appendChild(listItem);
+        registerEventListeners();
         }
   </script>
 </html>
