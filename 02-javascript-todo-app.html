@@ -65,20 +65,8 @@
 
     var myList = document.getElementById("todo-list");
 
-    json_data.forEach(function(item) {
-      var li = document.createElement("li");
-      li.appendChild(
-        document.createTextNode(item.title)
-      );
-
-      var deleteLink = document.createElement("a");
-      deleteLink.className = "btn btn-sm btn-danger m-1 delete"
-      deleteLink.appendChild(
-        document.createTextNode("Delete")
-      )
-
-      li.appendChild(deleteLink)
-      myList.appendChild(li);
+    json_data.forEach(element => {
+      newTodo(element.title);
     });
 
     var closeButtons = document.getElementsByClassName("delete");
@@ -91,21 +79,24 @@
       var li = this.parentElement;
       myList.removeChild(li);
     }
+    
 
-    function newTodo() {
-      var inputVal = document.getElementById("todoTitle").value;
-      var listItem = document.createElement("li");
-      listItem.appendChild(
-        document.createTextNode(inputVal) 
-      );
-      var deleteLink = document.createElement("a");
-      deleteLink.href = "#";
-      deleteLink.className = "btn btn-sm btn-danger m-1 delete";
-      deleteLink.appendChild(
-        document.createTextNode("Delete") 
-      );
-      listItem.appendChild(deleteLink);
-      myList.appendChild(listItem);
-    }
+    function newTodo(todoTitle) {
+        if (!todoTitle) {
+            todoTitle = document.getElementById("todoTitle").value;
+        }
+        var listItem = document.createElement("li");
+        listItem.appendChild(
+            document.createTextNode(todoTitle) 
+        );
+        var deleteLink = document.createElement("a");
+        deleteLink.href = "#";
+        deleteLink.className = "btn btn-sm btn-danger m-1 delete";
+        deleteLink.appendChild(
+            document.createTextNode("Delete") 
+        );
+        listItem.appendChild(deleteLink);
+        myList.appendChild(listItem);
+        }
   </script>
 </html>
