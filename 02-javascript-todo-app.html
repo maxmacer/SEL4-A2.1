@@ -10,11 +10,11 @@
 
     <div class="container">
       <h1>Javascript Todo App</h1>
-
+      
       <div class="row mt-4">
         <div class="col-8">
           <ul id="todo-list">
-
+            
           </ul>
         </div>
         <div class="col-4">
@@ -22,58 +22,112 @@
             <input type="text" class="form-control" id="todoTitle" placeholder="Todo title...">
             <button onclick="newTodo()" class="addBtn btn btn-sm btn-primary form-control mt-3">Add</span>
           </form>
+          <button onclick="deleteAllTodos()" class="addBtn btn btn-sm btn-danger form-control mt-5">Delete All</span>
         </div>
       </div>
-
+      
     </div>
 
   </body>
 
   <script>
-    var json_data = [];
+    // var json_data = [
+    //   {
+    //     "title": "sample todo item",
+    //     "completed": false
+    //   }
+    // ];
+
+    var json_data = JSON.parse( localStorage.getItem('json_data') );
 
     var myList = document.getElementById("todo-list");
 
-    json_data.forEach(element => {
-        newTodo(element.title);
-    });
+    if (json_data) {
+      json_data.forEach(element => {
+        if (element) {
+          newTodo(element.title, element.id);
+        }
+      });
+    }
 
     registerEventListeners();
 
     function registerEventListeners() {
-        var closeButtons = document.getElementsByClassName("delete");
+      var closeButtons = document.getElementsByClassName("delete");
 
-        for (var i = 0; i < closeButtons.length; i++) {
-            closeButtons[i].addEventListener('click', deleteTodo, false);
-        }
+      for (var i = 0; i < closeButtons.length; i++) {
+        closeButtons[i].addEventListener('click', deleteTodo, false);
+      }
     }
 
     function deleteTodo() {
-        var li = this.parentElement;
-        myList.removeChild(li);
+      var li = this.parentElement;
+      myList.removeChild(li);
+      
+      var json_temp = JSON.parse( localStorage.getItem('json_data') );
+      delete json_temp[li.dataset.id];
+      localStorage.setItem('json_data', 
+        JSON.stringify(json_temp)
+      );
+
     }
 
-    function newTodo(todoTitle) {
-        console.log("test");
-        if (!todoTitle) {
-            todoTitle = document.getElementById("todoTitle").value;
-        }
-        
-        var listItem = document.createElement("li");
-        listItem.appendChild(
-            document.createTextNode(todoTitle) 
-        );
-        var deleteLink = document.createElement("a");
-        deleteLink.href = "#";
-        deleteLink.className = "btn btn-sm btn-danger m-1 delete";
-        deleteLink.appendChild(
-            document.createTextNode("Delete") 
-        );
-        listItem.appendChild(deleteLink);
-        myList.appendChild(listItem);
-        registerEventListeners();
-        console.log("new todo added");
-        console.log(listItem);
+    function newTodo(todoTitle, todoID) {
+      if (!todoTitle && !todoID) {
+        todoTitle = document.getElementById("todoTitle").value;
+        var todoID = storeTodoLocal(todoTitle);
+      }
+      var listItem = document.createElement("li");
+      listItem.dataset.id = todoID;
+      listItem.appendChild(
+        document.createTextNode(todoTitle) 
+      );
+      var deleteLink = document.createElement("a");
+      deleteLink.href = "#";
+      deleteLink.className = "btn btn-sm btn-danger m-1 delete";
+      deleteLink.appendChild(
+        document.createTextNode("Delete") 
+      );
+      listItem.appendChild(deleteLink);
+      myList.appendChild(listItem);
+      registerEventListeners();
+    }
+
+    function storeTodoLocal(todoTitle) {
+      
+      // retrieve and parse existing JSON from localstorage
+      var json_temp = JSON.parse( localStorage.getItem('json_data') );
+
+      if (!json_temp) {
+        json_temp = [];
+      }
+
+      // creating a new todo ID based on length of existing localstorage array
+      var todoID = json_temp.length;
+
+      // add new todo object to JSON
+      json_temp.push({
+        "id": todoID,
+        "title": todoTitle,
+        "completed": false
+      });
+
+      // log updated JSON to console
+      console.log(json_temp);
+
+      // stringify updated JSON and store back in localStorage
+      localStorage.setItem('json_data', 
+        JSON.stringify(json_temp)
+      );
+
+      // return ID of new todo
+      return todoID;
+
+    }
+
+    function deleteAllTodos() {
+      localStorage.removeItem('json_data');
+      myList.innerHTML = '';
     }
 
   </script>
