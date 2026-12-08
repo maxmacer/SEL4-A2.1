@@ -67,6 +67,14 @@
       li.appendChild(
         document.createTextNode(item.title)
       );
+
+      var deleteLink = document.createElement("a");
+      deleteLink.className = "btn btn-sm btn-danger m-1 delete"
+      deleteLink.appendChild(
+        document.createTextNode("Delete")
+      )
+      
+      li.appendChild(deleteLink)
       myList.appendChild(li);
     });
   </script>
