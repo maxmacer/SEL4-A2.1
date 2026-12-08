@@ -10,11 +10,11 @@
 
     <div class="container">
       <h1>Javascript Todo App</h1>
-      
+
       <div class="row mt-4">
         <div class="col-8">
           <ul id="todo-list">
-            <!-- <li>Sample Todo list item</li> -->
+
           </ul>
         </div>
         <div class="col-4">
@@ -24,70 +24,41 @@
           </form>
         </div>
       </div>
-      
+
     </div>
 
   </body>
 
   <script>
-    var json_data = [
-      {
-        "userId": 1,
-        "id": 1,
-        "title": "delectus aut autem",
-        "completed": false
-      },
-      {
-        "userId": 1,
-        "id": 2,
-        "title": "quis ut nam facilis et officia qui",
-        "completed": false
-      },
-      {
-        "userId": 1,
-        "id": 3,
-        "title": "fugiat veniam minus",
-        "completed": false
-      },
-      {
-        "userId": 1,
-        "id": 4,
-        "title": "et porro tempora",
-        "completed": true
-      },
-      {
-        "userId": 1,
-        "id": 5,
-        "title": "laboriosam mollitia et enim quasi adipisci quia provident illum",
-        "completed": false
-      }
-    ];
+    var json_data = [];
 
     var myList = document.getElementById("todo-list");
 
     json_data.forEach(element => {
-      newTodo(element.title);
+        newTodo(element.title);
     });
 
     registerEventListeners();
 
     function registerEventListeners() {
         var closeButtons = document.getElementsByClassName("delete");
+
         for (var i = 0; i < closeButtons.length; i++) {
             closeButtons[i].addEventListener('click', deleteTodo, false);
         }
     }
 
     function deleteTodo() {
-      var li = this.parentElement;
-      myList.removeChild(li);
+        var li = this.parentElement;
+        myList.removeChild(li);
     }
-    
 
     function newTodo(todoTitle) {
+        console.log("test");
         if (!todoTitle) {
             todoTitle = document.getElementById("todoTitle").value;
         }
+        
         var listItem = document.createElement("li");
         listItem.appendChild(
             document.createTextNode(todoTitle) 
@@ -101,6 +72,10 @@
         listItem.appendChild(deleteLink);
         myList.appendChild(listItem);
         registerEventListeners();
-        }
+        console.log("new todo added");
+        console.log(listItem);
+    }
+
   </script>
+
 </html>
