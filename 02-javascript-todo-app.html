@@ -59,6 +59,15 @@
         "completed": false
       }
     ];
-  </script>
 
+    var myList = document.getElementById("todo-list");
+
+    json_data.forEach(function(item) {
+      var li = document.createElement("li");
+      li.appendChild(
+        document.createTextNode(item.title)
+      );
+      myList.appendChild(li);
+    });
+  </script>
 </html>
